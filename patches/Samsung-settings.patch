@@ -35,3 +35,50 @@ index 0000000..4bc996c
 +Screen timeout: Associate the checked radio with its duration in the same option group. Read Keep screen on while viewing separately; an enabled viewing override can extend the timeout.
 +
 +On the observed Screen mode page, multiple radio controls shared the resource ID com.android.settings:id/checkbox. Do not select a value by ID alone. If the checked state or label relationship is unclear, inspect a screenshot or report uncertainty. After Back, verify Display and compare its summary where present. If the page is still changing, refresh before repeating an action.
+diff --git a/skills/settings/verification.json b/skills/settings/verification.json
+index 400fdce..a9b29d0 100644
+--- a/skills/settings/verification.json
++++ b/skills/settings/verification.json
+@@ -17,6 +17,42 @@
+       "device": "iPhone 16",
+       "os_version": "iOS 27.0.1",
+       "app_version": "iOS 27.0.1 Settings"
++    },
++    {
++      "date": "2026-12-31",
++      "result": "pass",
++      "task": "Inspect Samsung Display motion smoothness without changing settings; the selected High option describes 90 Hz.",
++      "platform": "android",
++      "device": "Samsung SM-A175F",
++      "os_version": "Android 16",
++      "app_version": "Settings 16"
++    },
++    {
++      "date": "2026-12-31",
++      "result": "pass",
++      "task": "Inspect Samsung Display screen mode without changing settings; the selected mode is Vivid.",
++      "platform": "android",
++      "device": "Samsung SM-A175F",
++      "os_version": "Android 16",
++      "app_version": "Settings 16"
++    },
++    {
++      "date": "2026-12-31",
++      "result": "pass",
++      "task": "Inspect Samsung Display dark mode schedule and current appearance without changing settings; scheduling is off and Light is selected.",
++      "platform": "android",
++      "device": "Samsung SM-A175F",
++      "os_version": "Android 16",
++      "app_version": "Settings 16"
++    },
++    {
++      "date": "2026-12-31",
++      "result": "pass",
++      "task": "Inspect Samsung Display screen timeout without changing settings; 2 minutes is selected and Keep screen on while viewing is enabled.",
++      "platform": "android",
++      "device": "Samsung SM-A175F",
++      "os_version": "Android 16",
++      "app_version": "Settings 16"
+     }
+   ]
+ }

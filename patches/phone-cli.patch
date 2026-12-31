@@ -1,5 +1,5 @@
 diff --git a/crates/lusor-drivers/src/interact.rs b/crates/lusor-drivers/src/interact.rs
-index 0a35205..ef5e147 100644
+index 0a35205..e3268a3 100644
 --- a/crates/lusor-drivers/src/interact.rs
 +++ b/crates/lusor-drivers/src/interact.rs
 @@ -2235,8 +2235,8 @@ impl<B: InteractBackend> InteractEngine<B> {
@@ -13,7 +13,7 @@ index 0a35205..ef5e147 100644
                      parsed.canonical_ref
                  ),
              };
-@@ -3038,6 +3038,47 @@ mod tests {
+@@ -3038,6 +3038,51 @@ mod tests {
          assert_eq!(engine.backend().calls, vec![Call::ReadScreen]);
      }
  
@@ -49,7 +49,11 @@ index 0a35205..ef5e147 100644
 +        assert_eq!(fresh.elements.len(), 2);
 +        assert_eq!(fresh.elements[1].r#ref.as_deref(), Some("e1"));
 +        assert!(stale.reason.contains("snapshot seq 1"), "{}", stale.reason);
-+        assert!(stale.reason.contains("element count: 1"), "{}", stale.reason);
++        assert!(
++            stale.reason.contains("element count: 1"),
++            "{}",
++            stale.reason
++        );
 +        assert!(stale.reason.contains("current seq: 2"), "{}", stale.reason);
 +        assert!(engine
 +            .backend()

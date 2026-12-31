@@ -1,22 +1,28 @@
-# Upstream pull request drafts
+# Upstream contributions
 
-Local drafts for review; neither pull request has been submitted.
+## [Rust driver diagnostic, PR #82](https://github.com/lusor-ai/phone-cli/pull/82)
 
-## phone-cli: attribute missing-reference diagnostics to the searched snapshot
+The driver now pairs the saved sequence with the saved element count and identifies the refreshed sequence separately. The fix changes the error message only. The regression test verifies the three diagnostic fields, the replacement screen and the mock backend's read-only calls.
 
-This change keeps the searched snapshot sequence and element count together after cache invalidation, and reports the refreshed sequence separately. It corrects diagnostic text without changing reference validation or tap behavior.
+[Ubuntu](https://github.com/lusor-ai/phone-cli/actions/runs/53026165227/job/164196560159) and [Windows](https://github.com/lusor-ai/phone-cli/actions/runs/53026165227/job/164196560654) passed on commit `7d2a474`. On December 31, 2026, [Lusor queued the fix for internal adoption](https://github.com/lusor-ai/phone-cli/pull/82#issuecomment-8264013387). Publication in a release is pending.
 
-In two stock captures, the diagnostic paired sequence 2 with the saved snapshot's count of 54, while the refreshed tree contained 87 elements. In two patched captures, it reported saved sequence 1 and count 53, with current sequence 2; each refreshed tree contained 87. The invalid e999 reference was deliberately supplied as a controlled diagnostic, not a naturally occurring stale tap. The captures show Display remained in front; they do not establish whether a tap was dispatched.
+In two stock captures the diagnostic assigned 54 elements to snapshot 2, which contained 87. Snapshot 1 had 54. In two patched captures the saved tree had 53 elements and the refreshed tree had 87. Each error correctly paired 53 with snapshot 1 and reported current sequence 2. The controlled input was `e9999`. The captures establish which screen stayed in front. The mock test checks for tap dispatch separately.
 
-The regression test exercises the missing-reference path and checks the searched sequence, count, current sequence and mock backend calls. Four offline Python replay tests passed locally. An external sandbox reported cargo fmt and driver/format test results for the earlier patch; the two added diagnostic assertions have not been rerun. An external sandbox also ran `cargo test -p phone-cli` on the earlier patch: 417 passed and one daemon shared-directory test failed. Cargo was unavailable locally. See patches/phone-cli.patch and evidence/.
+## [Samsung Display guide, PR #263](https://github.com/lusor-ai/lusor/pull/263)
 
+The Settings skill links to a guide for inspecting four Display options without changing them. [Lusor validated the verification records](https://github.com/lusor-ai/lusor/pull/263#issuecomment-8264099396) at `54fde0a`. Review is still open.
 
-## Settings skill: document verify-only Samsung Display checks
+### Scripted verification on a physical Samsung SM-A175F
 
-Target: lusor-ai/lusor, skills/settings. The distribution catalog's contribution guide directs app-skill changes to this source repository.
+Android 16, Settings 16, English, phone-cli 0.7.6 over USB. Each cell reports calls and elapsed seconds. The baseline started with interactive snapshots and used full snapshots when necessary. The revised flow started with full snapshots.
 
-This documentation-only proposal links a Samsung Display reference from the Settings skill. It describes verify-only checks for motion smoothness, screen mode, dark-mode scheduling and screen timeout without changing the options.
+| Observation | Baseline | Revised |
+|---|---:|---:|
+| High, configured 90 Hz | 6 / 6.397 | 7 / 7.147 |
+| Vivid | 6 / 6.017 | 5 / 5.551 |
+| Light, scheduling off | 5 / 5.297 | 5 / 5.214 |
+| 2 minutes, viewing override on | 10 / 10.836 | 7 / 8.334 |
 
-The guide recommends a full snapshot, reacquiring rows after scrolling, associating checked radios with labels in the same option group, separating schedule from current appearance, and confirming the Display page after Back. When the checked state or label relationship is unclear, it advises inspecting a screenshot or reporting uncertainty.
+Both flows passed all four checks. An initial baseline motion attempt stopped on a stale reference after two calls and was excluded from the paired set. The paired runs included one stale retry each for revised motion and baseline timeout. Timeout starting trees differed. These timings include settling and retries, excluding setup and reset. This sample cannot establish a general speed advantage.
 
-The guidance is based on an observed Samsung SM-A175F with Android 16 and Settings 16 in English. It does not claim coverage across Samsung models, releases or locales. See patches/Samsung-settings.patch and the case-study demonstration. No automated device test was added.
+The [model trials](evidence/trials.csv) were a separate experiment. The paired checks above verified the revised navigation instructions.

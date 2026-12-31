@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parent / 'evidence'
 
 def read_tree(text):
     header = re.findall(r'^seq=(\d+)\b', text, re.M)
+    rows = [line for line in text.splitlines() if line.startswith('[')]
     refs = [int(n) for n in re.findall(r'^\[e(\d+)\]', text, re.M)]
+    if len(rows) != len(refs):
+        raise ValueError('Unexpected snapshot element format')
     if len(header) != 1 or not refs or refs != list(range(len(refs))):
         raise ValueError('Expected one unfiltered snapshot with consecutive element references')
     return int(header[0]), len(refs)
@@ -19,11 +22,15 @@ def audit(saved, error):
     """Check the snapshot named by a missing-reference diagnostic against both trees."""
     previous = read_tree(saved)
     refreshed = read_tree(error)
-    match = re.search(r'was not found on snapshot seq (\d+) \((?:snapshot lists |element count: )(\d+)(?: elements|, current seq: (\d+))\)', error)
+    match = re.search(
+        r'was not found on snapshot seq (\d+) \('
+        r'(?:snapshot lists (\d+) elements|element count: (\d+), current seq: (\d+))\)$',
+        error, re.M,
+    )
     if not match:
         raise ValueError('Expected a phone-cli missing-reference diagnostic')
-    seq, count, current = match.groups()
-    reported = int(seq), int(count)
+    seq, legacy_count, count, current = match.groups()
+    reported = int(seq), int(legacy_count or count)
     valid = reported == previous and (current is None or int(current) == refreshed[0])
     return dict(saved=previous, refreshed=refreshed, reported=reported, consistent=valid)
 

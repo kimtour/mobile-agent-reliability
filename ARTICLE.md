@@ -16,8 +16,8 @@ In two stock captures, the saved tree had 54 nodes and the fresh tree had 87; th
 
 All four runs rejected the invalid action and left the Display page in front. A regression test in the local patch checks the searched sequence, fresh tree, and absence of dispatched taps. The offline replay checks recorded traces; it is not a live device test.
 
-## What this does and does not fix
+## Scope of the fix
 
-This change corrects the explanation, not stale references themselves. It does not change tap validation or establish a general speed or accuracy improvement. The evidence is a small, single-device evaluation, and the patches remain local proposals with no upstream acceptance claimed.
+The change corrects the diagnostic and leaves reference validation unchanged. [Lusor queued the Rust fix for adoption](https://github.com/lusor-ai/phone-cli/pull/82#issuecomment-8264013387) after Ubuntu and Windows CI passed. The [Samsung Display guide](https://github.com/lusor-ai/lusor/pull/263) documents the separate navigation findings.
 
-This is an independent investigation. See docs/index.html for the case study and demonstration, patches/phone-cli.patch for the proposal, and evidence/ for the recorded trials.
+[Watch the demonstration](https://kimtour.github.io/mobile-agent-reliability/#demo) or [inspect the verification results](PR-DRAFTS.md).

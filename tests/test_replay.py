@@ -24,3 +24,27 @@ class TraceTest(unittest.TestCase):
         for tree in ('', 'seq=1\n[e1] view', 'seq=1\n[e0] view\n[e2] text'):
             with self.assertRaises(ValueError):
                 read_tree(tree)
+
+    def test_incorrect_saved_count(self):
+        p = ROOT / 'patched1'
+        error = (p / 'error.txt').read_text().replace('element count: 53', 'element count: 87')
+        self.assertFalse(audit((p / 'saved.txt').read_text(), error)['consistent'])
+
+    def test_reject_incomplete_or_mixed_diagnostic_formats(self):
+        p = ROOT / 'patched1'
+        saved = (p / 'saved.txt').read_text()
+        error = (p / 'error.txt').read_text()
+        for replacement in ('', ' elements', ', current seq: unknown'):
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                audit(saved, error.replace(', current seq: 2', replacement))
+
+    def test_reject_unrecognized_reference(self):
+        with self.assertRaises(ValueError):
+            read_tree('seq=1\n[e0] view\n[bad] text')
+
+    def test_download_matches_rust_patch(self):
+        import json
+        root = ROOT.parent
+        page = (root / 'docs/index.html').read_text()
+        encoded = page.split('const diff = ', 1)[1].splitlines()[0].removesuffix(';')
+        self.assertEqual(json.loads(encoded), (root / 'patches/phone-cli.patch').read_text())
