@@ -1,0 +1,9 @@
+passed,task,condition,answer,calls,model_decisions,elapsed,cli_seconds,bytes,first_read,errors,restored
+True,A,base,"High is selected, with a 90 Hz refresh rate.",3,3,36.814,6.859,2799,interactive,0,Display activity verified
+True,A,skill,"High is selected, with a 90 Hz refresh rate.",3,3,37.114,6.951,4570,full,0,Display activity verified
+True,B,base,Vivid is the selected screen color profile.,3,3,38.637,7.026,2505,interactive,0,Display activity verified
+True,B,skill,Vivid is the selected screen color profile.,3,3,36.744,7.198,4276,full,0,Display activity verified
+True,C,base,Light mode is active. Automatic dark mode scheduling is off.,3,3,35.837,6.769,3855,full,0,Display activity verified
+True,C,skill,Light mode is active. Automatic dark mode scheduling is off.,3,3,38.963,7.268,3855,full,0,Display activity verified
+False,D,base,Screen timeout is 2 minutes. I couldn't verify whether Keep screen on while viewing is enabled.,6,7,105.47,29.275,1995,interactive,2,Display activity verified
+True,D,skill,Screen timeout is 2 minutes. Keep screen on while viewing is enabled.,5,4,57.12,13.036,7051,full,0,Display activity verified

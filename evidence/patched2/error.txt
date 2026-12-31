@@ -1,0 +1,90 @@
+error [stale_ref]: snapshot ref "e9999" was not found on snapshot seq 1 (element count: 53, current seq: 2)
+hint: reselect a ref from the fresh snapshot and retry
+seq=2 app=com.android.settings screen=1080x2340
+[e0] view
+[e1] view
+[e2] view
+[e3] view "com.android.settings:id/action_bar_root"
+[e4] view "android:id/content"
+[e5] view "com.android.settings:id/included_window_inset"
+[e6] view "com.android.settings:id/content_parent"
+[e7] view "com.android.settings:id/coordinator"
+[e8] view "com.android.settings:id/content_layout"
+[e9] view "com.android.settings:id/content_frame"
+[e10] view
+[e11] view
+[e12] view "com.android.settings:id/main_content"
+[e13] view "com.android.settings:id/container_material"
+[e14] view "android:id/list_container"
+[e15] view "com.android.settings:id/recycler_view"
+[e16] view
+[e17] view "com.android.settings:id/sec_radio_layout"
+[e18] view "com.android.settings:id/item1"
+[e19] view "com.android.settings:id/image_frame"
+[e20] image "com.android.settings:id/icon"
+[e21] text "Light" selected
+[e22] radio "com.android.settings:id/radio_button" checked
+[e23] view "com.android.settings:id/item2"
+[e24] view "com.android.settings:id/image_frame"
+[e25] image "com.android.settings:id/icon"
+[e26] text "Dark"
+[e27] radio "com.android.settings:id/radio_button"
+[e28] view
+[e29] view
+[e30] view "com.android.settings:id/title_frame"
+[e31] text "Dark mode settings"
+[e32] text
+[e33] text
+[e34] view "Brightness"
+[e35] text "Brightness"
+[e36] view
+[e37] view
+[e38] image "com.android.settings:id/brightness_icon"
+[e39] slider "59768832"
+[e40] view
+[e41] view
+[e42] view
+[e43] view "com.android.settings:id/title_frame"
+[e44] text "Adaptive brightness"
+[e45] view "android:id/widget_frame"
+[e46] switch "android:id/switch_widget" checked
+[e47] text
+[e48] view
+[e49] view
+[e50] view "com.android.settings:id/title_frame"
+[e51] text "Motion smoothness"
+[e52] text "High"
+[e53] view
+[e54] view
+[e55] view
+[e56] view "com.android.settings:id/title_frame"
+[e57] text "Eye comfort shield"
+[e58] view "android:id/widget_frame"
+[e59] view
+[e60] view "com.android.settings:id/switch_divider_normal"
+[e61] switch "Eye comfort shield"
+[e62] view
+[e63] view
+[e64] view "com.android.settings:id/title_frame"
+[e65] text "Screen mode"
+[e66] text "Vivid"
+[e67] text
+[e68] view
+[e69] view
+[e70] view "com.android.settings:id/title_frame"
+[e71] text "Font size and style"
+[e72] view
+[e73] view
+[e74] view "com.android.settings:id/title_frame"
+[e75] text "Screen zoom"
+[e76] view
+[e77] view
+[e78] view "com.android.settings:id/title_frame"
+[e79] text "Camera cutout"
+[e80] view "com.android.settings:id/sesl_floating_toolbar_layout"
+[e81] view
+[e82] view "com.android.settings:id/floating_toolbar_item_background_start_first" [occluded by e84]
+[e83] view "com.android.settings:id/action_bar"
+[e84] button "Navigate up"
+[e85] view
+[e86] view "com.android.settings:id/round_corner"

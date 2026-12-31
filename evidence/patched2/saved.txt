@@ -1,0 +1,54 @@
+seq=1 app=com.android.settings screen=1080x2340
+[e0] view
+[e1] view
+[e2] view
+[e3] view "com.android.settings:id/action_bar_root"
+[e4] view "android:id/content"
+[e5] view "com.android.settings:id/included_window_inset"
+[e6] view "com.android.settings:id/content_parent"
+[e7] view "com.android.settings:id/coordinator"
+[e8] view "com.android.settings:id/app_bar"
+[e9] view "com.android.settings:id/collapsing_app_bar"
+[e10] view "com.android.settings:id/sesl_floating_toolbar_layout"
+[e11] view "com.android.settings:id/action_bar"
+[e12] button "Navigate up"
+[e13] text "Screen mode"
+[e14] view
+[e15] view "com.android.settings:id/content_layout"
+[e16] view "com.android.settings:id/content_frame"
+[e17] view
+[e18] view
+[e19] view "com.android.settings:id/main_content"
+[e20] view "com.android.settings:id/new_mode_preview_layout"
+[e21] view "com.android.settings:id/new_mode_preview_linear_layout"
+[e22] view
+[e23] view "com.android.settings:id/preview_layout"
+[e24] view "com.android.settings:id/pager"
+[e25] view
+[e26] image "com.android.settings:id/preview_image"
+[e27] view "com.android.settings:id/point_area"
+[e28] image "Page 1 of 3"
+[e29] image "Page 2 of 3"
+[e30] image "Page 3 of 3"
+[e31] view "com.android.settings:id/mode_list" selected
+[e32] view
+[e33] radio "com.android.settings:id/checkbox" checked
+[e34] text "Vivid"
+[e35] view
+[e36] radio "com.android.settings:id/checkbox"
+[e37] text "Natural"
+[e38] view
+[e39] view "com.android.settings:id/vivid_container"
+[e40] view "com.android.settings:id/seekbar_area"
+[e41] view
+[e42] text "White balance"
+[e43] slider "White balance"
+[e44] view
+[e45] text "Cool"
+[e46] text "Warm"
+[e47] view "com.android.settings:id/advanced_white_balance"
+[e48] view
+[e49] view
+[e50] button "Advanced settings"
+[e51] view
+[e52] view "com.android.settings:id/round_corner"
