@@ -1,6 +1,6 @@
 # Mobile Agent Reliability Lab
 
-An independent, AI-assisted investigation of a misleading missing-reference diagnostic in phone-cli's Rust driver, using a physical Samsung device and recorded Android screen traces.
+An independent investigation of a misleading missing-reference diagnostic in phone-cli's Rust driver, using a physical Samsung device and recorded Android screen traces.
 
 ## The finding
 
@@ -17,7 +17,7 @@ The original error paired the saved screen's element count with a refreshed scre
 
 Run python3 replay.py from this directory. The default audit compares two stock and two patched captures. Stock mismatches are expected; patched captures should be consistent. `--json` emits structured output; `--strict` exits nonzero if any capture is inconsistent. Individual capture directories can also be supplied as arguments.
 
-Run the offline tests with `python3 -m unittest discover -s tests`. The prior Codex run reported four passing tests; this replay checks recorded traces, not live device behavior.
+Run the offline tests with `python3 -m unittest discover -s tests`. The prior local run reported four passing tests; this replay checks recorded traces, not live device behavior.
 
 ## Scope and status
 

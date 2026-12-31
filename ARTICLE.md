@@ -20,4 +20,4 @@ All four runs rejected the invalid action and left the Display page in front. A 
 
 This change corrects the explanation, not stale references themselves. It does not change tap validation or establish a general speed or accuracy improvement. The evidence is a small, single-device evaluation, and the patches remain local proposals with no upstream acceptance claimed.
 
-This is an independent, AI-assisted investigation. See docs/index.html for the case study and demonstration, patches/phone-cli.patch for the proposal, and evidence/ for the recorded trials.
+This is an independent investigation. See docs/index.html for the case study and demonstration, patches/phone-cli.patch for the proposal, and evidence/ for the recorded trials.

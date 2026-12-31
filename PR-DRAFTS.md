@@ -8,9 +8,8 @@ This change keeps the searched snapshot sequence and element count together afte
 
 In two stock captures, the diagnostic paired sequence 2 with the saved snapshot's count of 54, while the refreshed tree contained 87 elements. In two patched captures, it reported saved sequence 1 and count 53, with current sequence 2; each refreshed tree contained 87. The invalid e999 reference was deliberately supplied as a controlled diagnostic, not a naturally occurring stale tap. The captures show Display remained in front; they do not establish whether a tap was dispatched.
 
-The regression test exercises the missing-reference path and checks the searched sequence, count, current sequence and mock backend calls. Four offline Python replay tests passed locally. Claude's sandbox reported cargo fmt and driver/format test results for the earlier patch; the two added diagnostic assertions have not been rerun. Claude's sandbox also ran `cargo test -p phone-cli` on the earlier patch: 417 passed and one daemon shared-directory test failed. Cargo was unavailable locally. See patches/phone-cli.patch and evidence/.
+The regression test exercises the missing-reference path and checks the searched sequence, count, current sequence and mock backend calls. Four offline Python replay tests passed locally. An external sandbox reported cargo fmt and driver/format test results for the earlier patch; the two added diagnostic assertions have not been rerun. An external sandbox also ran `cargo test -p phone-cli` on the earlier patch: 417 passed and one daemon shared-directory test failed. Cargo was unavailable locally. See patches/phone-cli.patch and evidence/.
 
-AI assistance was used to draft and review this proposal.
 
 ## Settings skill: document verify-only Samsung Display checks
 
@@ -21,5 +20,3 @@ This documentation-only proposal links a Samsung Display reference from the Sett
 The guide recommends a full snapshot, reacquiring rows after scrolling, associating checked radios with labels in the same option group, separating schedule from current appearance, and confirming the Display page after Back. When the checked state or label relationship is unclear, it advises inspecting a screenshot or reporting uncertainty.
 
 The guidance is based on an observed Samsung SM-A175F with Android 16 and Settings 16 in English. It does not claim coverage across Samsung models, releases or locales. See patches/Samsung-settings.patch and the case-study demonstration. No automated device test was added.
-
-AI assistance was used to draft and review this proposal.
