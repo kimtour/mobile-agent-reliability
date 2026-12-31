@@ -7,3 +7,4 @@ True,C,base,Light mode is active. Automatic dark mode scheduling is off.,3,3,35.
 True,C,skill,Light mode is active. Automatic dark mode scheduling is off.,3,3,38.963,7.268,3855,full,0,Display activity verified
 False,D,base,Screen timeout is 2 minutes. I couldn't verify whether Keep screen on while viewing is enabled.,6,7,105.47,29.275,1995,interactive,2,Display activity verified
 True,D,skill,Screen timeout is 2 minutes. Keep screen on while viewing is enabled.,5,4,57.12,13.036,7051,full,0,Display activity verified
+False,B,skill,First attempt stopped on a stale reference; verification incomplete,,,,,,,,
