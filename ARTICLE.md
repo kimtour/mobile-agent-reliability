@@ -20,6 +20,4 @@ All four runs rejected the invalid action and left the Display page in front. A 
 
 This change corrects the explanation, not stale references themselves. It does not change tap validation or establish a general speed or accuracy improvement. The evidence is a small, single-device evaluation, and the patches remain local proposals with no upstream acceptance claimed.
 
-The practical lesson is to preserve the identity of each observation alongside its facts. When a diagnostic reports both a searched snapshot and a refreshed one, naming both makes the evidence usable without pretending they are the same screen.
-
 This is an independent, AI-assisted investigation. See docs/index.html for the case study and demonstration, patches/phone-cli.patch for the proposal, and evidence/ for the recorded trials.
