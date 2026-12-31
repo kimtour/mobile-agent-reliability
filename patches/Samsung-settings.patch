@@ -1,8 +1,8 @@
-diff --git a/skills/apps/settings/SKILL.md b/skills/apps/settings/SKILL.md
-index 9b02ce0..036ed5e 100644
---- a/skills/apps/settings/SKILL.md
-+++ b/skills/apps/settings/SKILL.md
-@@ -16,6 +16,7 @@ bundle_id: com.apple.Preferences
+diff --git a/skills/settings/SKILL.md b/skills/settings/SKILL.md
+index abfd13f..2c91d39 100644
+--- a/skills/settings/SKILL.md
++++ b/skills/settings/SKILL.md
+@@ -17,6 +17,7 @@ bundle_id: com.apple.Preferences
  - Change only the setting the task names. Leave every other switch, slider and picker as it is.
  
  ## Android
@@ -10,21 +10,28 @@ index 9b02ce0..036ed5e 100644
  - The main list on a stock or Pixel phone, top to bottom: Network & internet, Connected devices, Apps, Notifications, Battery, Storage, Sound & vibration, Display, Accessibility, Security & privacy, System, About phone. Samsung puts Wi-Fi and Bluetooth under Connections, and About phone near the bottom.
  - The search field is at the top of the main list ("Search settings"). Type the setting's name and open the matching result. Results show the path under each title.
  - Wi-Fi: Network & internet > Internet. Bluetooth: Connected devices > Connection preferences > Bluetooth. On Samsung, both are under Connections.
-diff --git a/skills/apps/settings/references/samsung-display.md b/skills/apps/settings/references/samsung-display.md
+diff --git a/skills/settings/references/samsung-display.md b/skills/settings/references/samsung-display.md
 new file mode 100644
-index 0000000..e0c0069
+index 0000000..4bc996c
 --- /dev/null
-+++ b/skills/apps/settings/references/samsung-display.md
-@@ -0,0 +1,12 @@
++++ b/skills/settings/references/samsung-display.md
+@@ -0,0 +1,19 @@
 +# Verify Samsung Display options without changing them
 +
-+Tested with Samsung SM-A175F, Android 16, Settings 16, English. Start in Settings > Display. For inspection only, leave radio buttons, sliders, switches and Apply untouched.
++Observed on a Samsung SM-A175F with Android 16 and Settings 16 in English. Other devices, versions and locales may differ. Start in Settings > Display. For inspection only, leave radio buttons, sliders, switches and Apply untouched.
 +
-+- Read mode: full snapshot first. Interactive-only output can retain the navigation target but omit the current value or the text beside a radio. Use the visible row title and fresh sequence to open details. Scroll once if Screen timeout is below the fold. Reacquire the row after any scroll.
-+- After scrolling, Samsung can collapse the Display title entirely. For Screen timeout, confirm the Settings app and look for Camera cutout and Easy mode around the timeout row. If the activity is available, verify DisplaySettingsActivity. On return, use the same evidence if the title is still offscreen.
-+- Do not assume that label order survives a change of read mode. On this build the interactive view put a named row before its radio. In a full tree the radio came before its title. Use a full tree to verify the title within the same option, stopping at the next radio. Do not carry an element number across these reads.
-+- Motion smoothness: match the checked radio to the next option title in the same row and read its refresh-rate description. A descriptive example or disabled Apply button alone does not identify the selected option. Report the configured rate, not a measurement.
-+- Screen mode: the preview can include several page indicators. Ignore the preview index. Match the checked radio in the mode list to the option name that follows it.
-+- Dark mode settings: read the switch following Turn on as scheduled. Record the current Light or Dark selection separately. The schedule and current appearance answer different questions.
-+- Screen timeout: find the checked radio, then the duration that follows it. Read Keep screen on while viewing separately. An enabled viewing override can extend the timeout.
-+- These radio controls reused android:id/checkbox. Never select a value by that ID alone. If the checked state or label relationship is unclear, inspect a screenshot or report uncertainty. After Back, verify Display and compare the summary where present. If the page is still changing, refresh before repeating an action.
++Read mode: Use a full snapshot to verify values; interactive-only output may retain navigation targets but omit the text beside a radio. Open details using a fresh reference. Scroll until Screen timeout is visible, refreshing the snapshot and reacquiring the row after each scroll.
++
++After scrolling, the Display title may collapse or move offscreen. For Screen timeout, confirm Settings and look for Camera cutout and Easy mode around the timeout row. If available, verify DisplaySettingsActivity. On return, use the same evidence if the title remains offscreen.
++
++Labels and radios: Do not assume ordering is the same across read modes or layouts. On the tested build, the full snapshot placed a radio before its option title. Match the checked radio to the title within the same option group, stopping at the next radio or group boundary. If the association is ambiguous, inspect a screenshot or report uncertainty. Reacquire references after changes or scrolling.
++
++Motion smoothness: Associate the checked radio with its option and read the refresh-rate description. An example or disabled Apply button alone does not identify the selected option. Report the configured rate, not a measurement.
++
++Screen mode: Ignore preview page indicators and associate the checked radio in the mode list with its option label.
++
++Dark mode settings: Read the switch associated with Turn on as scheduled, confirming that the label and switch belong to the same setting. Record the current Light or Dark selection separately; schedule and current appearance answer different questions.
++
++Screen timeout: Associate the checked radio with its duration in the same option group. Read Keep screen on while viewing separately; an enabled viewing override can extend the timeout.
++
++On the observed Screen mode page, multiple radio controls shared the resource ID com.android.settings:id/checkbox. Do not select a value by ID alone. If the checked state or label relationship is unclear, inspect a screenshot or report uncertainty. After Back, verify Display and compare its summary where present. If the page is still changing, refresh before repeating an action.

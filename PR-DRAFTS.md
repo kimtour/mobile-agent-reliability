@@ -4,16 +4,22 @@ Local drafts for review; neither pull request has been submitted.
 
 ## phone-cli: attribute missing-reference diagnostics to the searched snapshot
 
-This proposal keeps the searched snapshot sequence and element count together after cache invalidation and identifies the refreshed sequence separately. It corrects the diagnostic; it does not change reference validation or tap behavior.
+This change keeps the searched snapshot sequence and element count together after cache invalidation, and reports the refreshed sequence separately. It corrects diagnostic text without changing reference validation or tap behavior.
 
-In two stock captures, the message paired the new sequence with the old count (54); the attached refreshed tree had 87 nodes. Two patched captures paired each sequence with its own count (53 saved, 87 refreshed). All four rejected the deliberately nonexistent reference and left Display in front without dispatching a tap. The input was a controlled diagnostic, not a naturally occurring stale tap.
+In two stock captures, the diagnostic paired sequence 2 with the saved snapshot's count of 54, while the refreshed tree contained 87 elements. In two patched captures, it reported saved sequence 1 and count 53, with current sequence 2; each refreshed tree contained 87. The invalid e999 reference was deliberately supplied as a controlled diagnostic, not a naturally occurring stale tap. The captures show Display remained in front; they do not establish whether a tap was dispatched.
 
-The patch includes a regression test. The offline replay checks recorded traces, not a live device. The captures are from one Samsung device; transient nodes differed between builds. See patches/phone-cli.patch and evidence/ for review. The test suite was not independently rerun in this editing session.
+The regression test exercises the missing-reference path and checks the searched sequence, count, current sequence and mock backend calls. Four offline Python replay tests passed locally. Claude's sandbox reported cargo fmt and driver/format test results for the earlier patch; the two added diagnostic assertions have not been rerun. Claude's sandbox also ran `cargo test -p phone-cli` on the earlier patch: 417 passed and one daemon shared-directory test failed. Cargo was unavailable locally. See patches/phone-cli.patch and evidence/.
+
+AI assistance was used to draft and review this proposal.
 
 ## Settings skill: document verify-only Samsung Display checks
 
-This documentation-only proposal links a Samsung Display reference from the Settings skill. It describes how to verify motion smoothness, screen mode, dark-mode scheduling and screen timeout without changing the options.
+Target: lusor-ai/lusor, skills/settings. The distribution catalog's contribution guide directs app-skill changes to this source repository.
 
-The guide recommends a full snapshot, a fresh reference after scrolling, matching checked radios to their adjacent labels rather than reused IDs, separating schedule from current appearance, and confirming the Display page after Back. When the checked state or label relationship is unclear, it advises inspecting a screenshot or reporting uncertainty.
+This documentation-only proposal links a Samsung Display reference from the Settings skill. It describes verify-only checks for motion smoothness, screen mode, dark-mode scheduling and screen timeout without changing the options.
 
-The guidance is based on a Samsung SM-A175F with Android 16 and Settings 16 in English. It is not a claim of coverage across Samsung models, releases or locales. See patches/Samsung-settings.patch and the case-study demonstration. No automated test is added by this documentation-only patch.
+The guide recommends a full snapshot, reacquiring rows after scrolling, associating checked radios with labels in the same option group, separating schedule from current appearance, and confirming the Display page after Back. When the checked state or label relationship is unclear, it advises inspecting a screenshot or reporting uncertainty.
+
+The guidance is based on an observed Samsung SM-A175F with Android 16 and Settings 16 in English. It does not claim coverage across Samsung models, releases or locales. See patches/Samsung-settings.patch and the case-study demonstration. No automated device test was added.
+
+AI assistance was used to draft and review this proposal.
